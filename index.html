@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jansen Benoit | Multidisciplinary designer</title>
+<meta name="claude:search" content="Personal website for Jansen Benoit, a multidisciplinary designer working across graphic, editorial, motion, 3D and VR. A dark, editorial single page built around a liquid-cooling motif: glowing coolant tubes run through the page and a switch changes the coolant colour. It tells his story beside a magazine-cover portrait, lists his achievements and strengths, then shows his magazine open at a spread with its video playing and the cover laid over one corner, and case studies for a VR game, Extreme PC Magazine, custom PC builds, the CYBRBRACE hardware product and the Canter &amp; Carriage brand. A designer portfolio and about-me site.">
+<meta name="description" content="Jansen Benoit is a multidisciplinary designer, founder and maker working across graphic, editorial, motion, 3D and VR. His story, achievements and selected work.">
+<link rel="canonical" href="https://jansenbenoit.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jansenbenoit.com/">
+<meta property="og:title" content="Jansen Benoit | Multidisciplinary designer">
+<meta property="og:description" content="Designer, founder and maker working across brand, editorial, web, email, video, 3D and VR.">
+<meta property="og:image" content="https://jansenbenoit.com/images/hero-red-build.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f0d0c'/%3E%3Ctext x='8' y='46' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23f2ede5'%3EJ%3C/text%3E%3Ccircle cx='50' cy='43' r='6' fill='%23e8592c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ /* Layout idea: a magazine masthead plumbed like one of his PCs. Serif display, mono spec labels, and a coolant loop in one switchable accent running through warm black. */
+  --ink:#0f0d0c; --panel:#181513; --line:#2e2925; --paper:#f2ede5; --muted:#a69d91; --soft:#d6cfc5; --accent:#e8592c;
+  --display:"Gelasio",Georgia,"Times New Roman",serif; --body:"Hanken Grotesk","Segoe UI",Helvetica,Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  --glow:color-mix(in srgb,var(--accent) 55%,transparent); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+.mono{font:500 12.5px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.accent{color:var(--accent);transition:color .4s}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--paper);color:var(--ink);padding:8px 12px;z-index:10}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- ============ COOLANT TUBES (shared motif) ============ -->
+<style>
+.tube{position:relative;height:9px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000),var(--accent));background-size:auto,160px 100%;box-shadow:0 0 22px var(--glow),inset 0 0 0 1px rgba(255,255,255,.2);animation:flow-x 2.4s linear infinite;transition:box-shadow .4s}
+.tube::before,.tube::after{content:"";position:absolute;top:-5px;width:16px;height:19px;border-radius:3px;background:linear-gradient(180deg,#e4e1dc,#7d7872 55%,#4b4743);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.tube::before{left:-2px}.tube::after{right:-2px}
+@keyframes flow-x{to{background-position:0 0,160px 0}}
+@keyframes flow-y{to{background-position:0 0,0 160px}}
+.progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:20;pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 14px var(--glow)}
+</style>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- ============ MASTHEAD ============ -->
+<style>
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;padding-block:22px}
+.mast .mark{font:700 1.15rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.mast nav{display:flex;gap:clamp(16px,3vw,34px);flex-wrap:wrap}
+.mast nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.mast nav a:hover{color:var(--paper)}
+.coolant{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.coolant button{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);outline:1px solid #5a5149;background:var(--c);cursor:pointer;padding:0;transition:transform .2s}
+.coolant button:hover{transform:scale(1.15)}
+.coolant button[aria-pressed="true"]{outline:2px solid var(--paper);box-shadow:0 0 14px var(--c)}
+</style>
+<header class="wrap">
+  <div class="mast">
+    <a class="mark" href="#top" aria-label="Jansen Benoit, back to top">Jansen Benoit<span class="accent">.</span></a>
+    <nav class="mono" aria-label="Sections">
+      <a href="#about">Story</a>
+      <a href="#achievements">Timeline</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="coolant mono" role="group" aria-label="Change the coolant colour of this page">
+      <span>Coolant</span>
+      <button type="button" data-c="#e8592c" style="--c:#e8592c" aria-pressed="true" aria-label="Red coolant"></button>
+      <button type="button" data-c="#58f064" style="--c:#58f064" aria-pressed="false" aria-label="Kryptonite green coolant"></button>
+      <button type="button" data-c="#c765ff" style="--c:#c765ff" aria-pressed="false" aria-label="Purple coolant"></button>
+      <button type="button" data-c="#3fd8ea" style="--c:#3fd8ea" aria-pressed="false" aria-label="Ice blue coolant"></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(18px,2.6vw,30px);padding-block:clamp(22px,4vw,52px) clamp(30px,5vw,60px)}
+.hero h1{font-size:clamp(3.3rem,10.6vw,9.2rem);line-height:.86;letter-spacing:-.04em;margin-right:-22%}
+.hero h1 em{display:block;font-style:normal}
+.hero .tag{font:italic 400 clamp(1.4rem,2.7vw,2.05rem)/1.25 var(--display)}
+.hero .tag b{font-style:normal;font-weight:700;color:var(--accent);text-shadow:0 0 26px var(--glow);display:inline-block;transition:opacity .35s,transform .35s,color .4s}
+.hero .tag b.out{opacity:0;transform:translateY(8px)}
+.hero .lede{color:var(--soft);max-width:44ch}
+.hero-img{position:relative;min-height:440px;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+.hero-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(15,13,12,.55) 22%,rgba(15,13,12,0) 48%),linear-gradient(0deg,var(--ink) 0%,rgba(15,13,12,0) 16%)}
+.hero-img::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 45% at 30% 62%,var(--glow),transparent 70%);mix-blend-mode:screen;opacity:.55;transition:background .4s}
+.spec{margin:0;display:grid;gap:7px;max-width:440px}
+.spec div{display:flex;align-items:baseline;gap:10px}
+.spec dt{color:var(--muted);white-space:nowrap}
+.spec div::before{content:"";order:1;flex:1;border-bottom:1px dotted #5a5149;transform:translateY(-3px);min-width:18px}
+.spec dd{order:2;margin:0;text-align:right;text-transform:none;letter-spacing:.02em;font-size:13px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-block;padding:13px 20px;border:1px solid var(--paper);text-decoration:none;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#140a06;box-shadow:0 0 24px var(--glow)}
+.btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}.hero-copy>*:nth-child(6){animation-delay:.4s}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero h1{margin-right:0}
+  .hero-img{min-height:0;aspect-ratio:4/3;order:-1;margin-inline:calc(-1 * clamp(18px,4vw,40px))}
+  .hero-img::before{background:linear-gradient(0deg,var(--ink) 0%,rgba(15,13,12,0) 30%)}
+  .hero-img img{object-position:20% 60%}
+}
+</style>
+<section class="wrap hero" aria-labelledby="name">
+  <div class="hero-copy">
+    <p class="mono accent">Designer &middot; Founder &middot; Maker</p>
+    <h1 id="name">Jansen <em>Benoit<span class="accent">.</span></em></h1>
+    <p class="tag">I design and build <b id="rotor">magazines</b></p>
+    <p class="lede">A multidisciplinary designer who takes an idea all the way: the concept, the brand, the layout, the render, the working prototype and the finished thing.</p>
+    <dl class="spec mono" aria-label="At a glance">
+      <div><dt>Disciplines</dt><dd>Brand, editorial, web, email, video, 3D</dd></div>
+      <div><dt>Designing since</dt><dd>2008</dd></div>
+      <div><dt>Based</dt><dd>Chertsey, Surrey</dd></div>
+    </dl>
+    <div class="cta mono">
+      <a class="btn solid" href="#about">Meet Jansen</a>
+      <a class="btn" href="#work">See the work</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="images/hero-red-build.jpg" width="988" height="1470" alt="A custom PC with red liquid cooling glowing in a dark workshop, its builder in shadow behind it">
+  </div>
+</section>
+<div class="wrap" aria-hidden="true"><div class="tube"></div></div>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:30px clamp(14px,2vw,26px) 26px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:700 clamp(2rem,4.4vw,3.3rem)/1 var(--display);color:var(--accent);letter-spacing:-.02em;text-shadow:0 0 30px var(--glow);transition:color .4s}
+.stats span{display:block;margin-top:10px;color:var(--muted);font-size:15px;line-height:1.45;max-width:24ch}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.stats div:nth-child(-n+2){border-top:0}.stats div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+</style>
+<section class="wrap" aria-label="Highlights">
+  <div class="stats">
+    <div><b>22</b><span>editions of Extreme PC Magazine, plus special editions, designed and produced for more than 2,000 subscribers</span></div>
+    <div><b>No. 1</b><span>podcast in its genre, co-founded and hosted</span></div>
+    <div><b>Solo</b><span>VR game for Meta Quest, concept to near-release in about two months</span></div>
+    <div><b>EGX</b><span>custom PC builds exhibited over several years, on the ASUS ROG stand at ExCeL London and at Insomnia in Birmingham</span></div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-top:clamp(64px,9vw,120px);padding-bottom:26px}
+.sec-head h2{font-size:clamp(2.2rem,5.4vw,4rem);line-height:1;letter-spacing:-.03em}
+.sec-head p{color:var(--muted)}
+figure{margin:0}
+figcaption{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.45}
+.frame{border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.frame img{width:100%;height:auto}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.star{transform:rotate(-2.4deg);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.star:hover{transform:rotate(0) scale(1.02)}
+.cs{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14),-14px 14px 0 0 var(--accent),0 30px 60px -20px #000;transition:box-shadow .4s;container-type:inline-size}
+.cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:grayscale(1) contrast(1.12)}
+.cs span,.cs ul{position:absolute}
+.cs-tint{inset:0;background:var(--accent);mix-blend-mode:multiply;transition:background .4s}
+.cs-dots{inset:0;background-image:radial-gradient(rgba(0,0,0,.7) 1px,transparent 1.5px);background-size:4px 4px;opacity:.45}
+.cs-shade{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.9) 100%)}
+.cs-mast{top:2.5cqw;left:4.5cqw;font:700 20cqw/1 var(--display);letter-spacing:-.045em;text-transform:uppercase;color:var(--paper);z-index:2}
+.cs-tab{top:0;right:5cqw;background:var(--ink);color:var(--accent);padding:25cqw 3cqw 3cqw;font-size:3.1cqw;line-height:1.25;font-weight:500;transition:background .4s}
+.cs-lines{left:5cqw;bottom:13cqw;margin:0;padding:0;list-style:none;font:700 5.4cqw/1.18 var(--display);letter-spacing:-.02em;color:var(--paper)}
+.cs-lines li::before{content:"";display:inline-block;width:2.6cqw;height:2.6cqw;background:var(--accent);margin-right:2.4cqw;transform:translateY(-.5cqw);transition:background .4s}
+.cs-foot{left:5cqw;bottom:5cqw;font-size:2.9cqw;color:var(--paper)}
+.cs-code{right:5cqw;bottom:4.4cqw;width:17cqw;height:8cqw;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 3px,var(--paper) 3px 4px,transparent 4px 7px,var(--paper) 7px 10px,transparent 10px 12px)}
+.about .big{font:400 clamp(1.4rem,2.6vw,2rem)/1.32 var(--display);text-wrap:pretty}
+.about .big em{color:var(--accent);font-style:italic;transition:color .4s}
+.about .text{display:flex;flex-direction:column;gap:22px}
+.about .text>p:not(.big){color:var(--soft);max-width:60ch}
+@media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:400px;margin:0 0 14px 14px}}
+</style>
+<section id="about" class="wrap" aria-labelledby="about-h">
+  <div class="sec-head">
+    <h2 id="about-h">The story so far</h2>
+    <p class="mono">Chertsey, Surrey</p>
+  </div>
+  <div class="about">
+    <figure class="star">
+      <div class="cs">
+        <img src="images/jansen-portrait.jpg" width="721" height="957" alt="A close black and white portrait in profile, looking down, printed as a magazine cover with the masthead Jansen">
+        <span class="cs-tint"></span><span class="cs-dots"></span><span class="cs-shade"></span>
+        <span class="cs-mast" aria-hidden="true">Jansen</span>
+        <span class="cs-tab mono" aria-hidden="true">The<br>maker<br>issue</span>
+        <ul class="cs-lines" aria-hidden="true"><li>22 editions designed and edited</li><li>A No.&nbsp;1 podcast</li><li>VR game, built solo</li></ul>
+        <span class="cs-foot mono" aria-hidden="true">Designing since 2008</span>
+        <span class="cs-code" aria-hidden="true"></span>
+      </div>
+    </figure>
+    <div class="text">
+      <p class="big">If it can be designed, I will design it. Then I will usually <em>build it</em> as well.</p>
+      <p>I started in 2008 at Pinpoint Logistics, a start-up logistics company, where I was in charge of marketing and brand exposure. I created the logo and brand identity and carried it across the website, packaging, vehicle signage, brochures and advertising. In 2015 I co-founded Extreme PC and took on all of its creative output myself: the website, logo and brand, 22 editions of an interactive magazine plus special editions for more than 2,000 subscribers, a gaming podcast that reached No. 1 in its genre, and bespoke liquid-cooled PCs for ASUS, HP and private customers. Those builds went on show over several years, at EGX at ExCeL London and at Insomnia in Birmingham. One of them, Kryptonite, stood on the ASUS Republic of Gamers stand at EGX 2019.</p>
+      <p>Since then there have been many more projects. To name just a few, I have created and evolved all the marketing materials, promotions and videos for R.C. Projects, a property developer in London, designed and prototyped my own hardware product, created the brand for a premium horsebox hire business, and built a VR game for Meta Quest on my own, from concept to near-release in about two months.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<style>
+.miles{position:relative;padding-left:clamp(34px,5vw,60px)}
+.miles::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:9px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000),var(--accent));background-size:auto,100% 160px;box-shadow:0 0 22px var(--glow),inset 0 0 0 1px rgba(255,255,255,.2);animation:flow-y 2.4s linear infinite}
+.mile{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:clamp(12px,3vw,40px);padding-block:22px;border-bottom:1px solid var(--line);align-items:baseline}
+.mile:first-child{border-top:1px solid var(--line)}
+.mile::before{content:"";position:absolute;left:calc(-1 * clamp(34px,5vw,60px));top:30px;width:17px;height:15px;border-radius:3px;background:linear-gradient(90deg,#e4e1dc,#7d7872 55%,#4b4743);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.mile b{font:700 clamp(1.7rem,3.4vw,2.6rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mile p{color:var(--soft);max-width:64ch}
+.mile p strong{color:var(--paper);font-weight:600}
+@media (max-width:620px){.mile{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="achievements" class="wrap" aria-labelledby="ach-h">
+  <div class="sec-head">
+    <h2 id="ach-h">Timeline</h2>
+    <p class="mono">2008 to now</p>
+  </div>
+  <div class="miles">
+    <div class="mile"><b>2008</b><p><strong>First commercial design work,</strong> in charge of marketing and brand exposure at Pinpoint Logistics, a start-up logistics company: logo and brand identity, website, packaging, vehicle signage, brochures and advertising.</p></div>
+    <div class="mile"><b>2015</b><p><strong>Co-founded Extreme PC</strong> and took sole responsibility for its design and creative production, from first concept to final delivery. The Extreme Gaming Podcast launched the same year and went on to reach No. 1 in its genre.</p></div>
+    <div class="mile"><b>2020</b><p><strong>Launched Extreme PC Magazine,</strong> an interactive digital magazine designed and produced in-house. The year before, Kryptonite, a custom liquid-cooled build, went on show on the ASUS Republic of Gamers stand at EGX, ExCeL London.</p></div>
+    <div class="mile"><b>2021</b><p><strong>Extreme PC Magazine reached issue 21.</strong> In all, 22 editions plus special editions, each one designed and produced in-house for more than 2,000 subscribers.</p></div>
+    <div class="mile"><b>2022</b><p><strong>Took on the marketing for R.C. Projects, a London property developer.</strong> Created and evolved all of its marketing materials, promotions and videos: sales brochures, site hoardings and signage, print and digital advertising, email campaigns, and promotional films for its developments.</p></div>
+    <div class="mile"><b>2024</b><p><strong>CYBRBRACE,</strong> a graphics card brace with a built-in display, went from a cardboard proof of concept to a commissioned metal prototype, with its branding, packaging, renders and video.</p></div>
+    <div class="mile"><b>2025</b><p><strong>Online brand marketing for an independent estate agent in Surrey,</strong> including banner design.</p></div>
+    <div class="mile"><b>2026</b><p><strong>Built a VR game solo.</strong> Sheriff&rsquo;s Justice went from concept to near-release in about two months, with launch targeted for January 2027. The Box &amp; Bridle Ltd brand was created the same year.</p></div>
+  </div>
+</section>
+
+<!-- ============ STRENGTHS ============ -->
+<style>
+.strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(28px,4vw,48px);padding-top:26px;border-top:1px solid var(--line)}
+.how p+p{margin-top:8px;color:var(--soft);font-size:15.5px;line-height:1.5}
+.card{border:1px solid var(--line);background:var(--panel);padding:24px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:var(--accent);box-shadow:0 0 30px -6px var(--glow);transform:translateY(-4px)}
+.card h3{font-size:1.5rem;line-height:1.1;letter-spacing:-.015em}
+.card p{font-size:15.5px;line-height:1.5;color:var(--soft)}
+.card .proof{margin-top:auto;padding-top:14px;border-top:1px dotted #5a5149;color:var(--paper);font-size:14.5px}
+@media (max-width:980px){.strengths,.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.strengths,.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap" aria-labelledby="str-h">
+  <div class="sec-head">
+    <h2 id="str-h">What I do</h2>
+    <p class="mono">Six disciplines, one designer</p>
+  </div>
+  <div class="strengths">
+    <div class="card">
+      <p class="mono accent">01</p>
+      <h3>Graphic and editorial</h3>
+      <p>Typography, visual hierarchy, spacing and layout that stay consistent across print and digital, in Photoshop, Illustrator and InDesign.</p>
+      <p class="proof">Proof: 22 magazine editions, plus specials, and multiple brand identities.</p>
+    </div>
+    <div class="card">
+      <p class="mono accent">02</p>
+      <h3>Email, web and campaigns</h3>
+      <p>Email campaigns built in Mailchimp and similar platforms, websites, online banners and print and digital advertising. I use click and conversion data to improve the next design.</p>
+      <p class="proof">Proof: email, advertising and banner campaigns for a property developer and an estate agent.</p>
+    </div>
+    <div class="card">
+      <p class="mono accent">03</p>
+      <h3>Product imagery</h3>
+      <p>Product photography, retouching and 3D renders that show a product clearly across digital channels, plus the packaging it arrives in.</p>
+      <p class="proof">Proof: the CYBRBRACE renders, product shots and packaging.</p>
+    </div>
+    <div class="card">
+      <p class="mono accent">04</p>
+      <h3>Video and motion</h3>
+      <p>Video ads for paid campaigns, short-form video for social, trailers, motion graphics and podcast production in Premiere Pro, After Effects and DaVinci Resolve.</p>
+      <p class="proof">Proof: a No. 1 podcast, a game trailer and promo videos.</p>
+    </div>
+    <div class="card">
+      <p class="mono accent">05</p>
+      <h3>Templates and systems</h3>
+      <p>Reusable templates and layouts that keep a brand consistent and make the next piece faster to produce.</p>
+      <p class="proof">Proof: one cover and layout system carried 22 issues of Extreme PC Magazine.</p>
+    </div>
+    <div class="card">
+      <p class="mono accent">06</p>
+      <h3>3D, VR and hardware</h3>
+      <p>Game and VR development, 3D visualisation, CAD design, product prototyping and custom PC builds in Unreal Engine, Blender and Cinema 4D.</p>
+      <p class="proof">Proof: a solo Meta Quest game, a metal product prototype and builds for ASUS and HP.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="How I work">
+  <div class="how">
+    <div><p class="mono accent">Ownership</p><p>I take a project from the first idea to the finished thing, and I bring ideas of my own. CYBRBRACE and Sheriff&rsquo;s Justice both started as mine.</p></div>
+    <div><p class="mono accent">Start-up pace</p><p>I co-founded one business and ran the marketing for another start-up, so I am used to building the process while doing the work.</p></div>
+    <div><p class="mono accent">Organised</p><p>I run several projects at once and keep the detail straight across all of them.</p></div>
+    <div><p class="mono accent">Remote</p><p>I have worked fully remotely and am comfortable working independently.</p></div>
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<style>
+.brands{margin-top:clamp(56px,8vw,104px);border-block:1px solid var(--line);padding-block:26px;overflow:hidden}
+.brands .mono{color:var(--muted);margin-bottom:14px}
+.ticker{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker span{font:700 clamp(2rem,5.6vw,4.2rem)/1.1 var(--display);letter-spacing:-.03em;padding-right:.5em;white-space:nowrap}
+.ticker span::after{content:"/";color:var(--accent);padding-left:.5em;font-weight:400;transition:color .4s}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker{width:auto;flex-wrap:wrap}.ticker [aria-hidden]{display:none}}
+</style>
+<section class="brands" aria-labelledby="brands-h">
+  <div class="wrap"><p class="mono" id="brands-h">Brands I have worked with</p></div>
+  <div class="ticker">
+    <span>ASUS</span><span>NVIDIA</span><span>Microsoft</span><span>HP</span><span>Battlerigs</span><span>Corsair</span>
+    <span aria-hidden="true">ASUS</span><span aria-hidden="true">NVIDIA</span><span aria-hidden="true">Microsoft</span><span aria-hidden="true">HP</span><span aria-hidden="true">Battlerigs</span><span aria-hidden="true">Corsair</span>
+    <span aria-hidden="true">ASUS</span><span aria-hidden="true">NVIDIA</span><span aria-hidden="true">Microsoft</span><span aria-hidden="true">HP</span><span aria-hidden="true">Battlerigs</span><span aria-hidden="true">Corsair</span>
+    <span aria-hidden="true">ASUS</span><span aria-hidden="true">NVIDIA</span><span aria-hidden="true">Microsoft</span><span aria-hidden="true">HP</span><span aria-hidden="true">Battlerigs</span><span aria-hidden="true">Corsair</span>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<style>
+.proj{padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--line)}
+.p-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,4vw,56px);align-items:end;margin-bottom:30px}
+.p-title{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,30px)}
+.p-num{font:700 clamp(4.4rem,11vw,9rem)/.78 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--accent);transition:-webkit-text-stroke-color .4s}
+.p-title h3{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.03em;margin-top:6px}
+.p-head>p{color:var(--soft);max-width:54ch}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 clamp(22px,3vw,36px)}
+.chips li{border:1px solid var(--line);padding:6px 11px;color:var(--soft);font-size:12px;text-transform:none;letter-spacing:.02em}
+.chips li b{color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.09em;margin-right:8px}
+.frame{transition:border-color .25s,box-shadow .25s}
+.zoom{cursor:zoom-in}
+.tilt{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media (max-width:820px){.p-head{grid-template-columns:minmax(0,1fr)}}
+
+/* 01 cinema */
+.cinema{display:block;position:relative;overflow:hidden;border:1px solid var(--line);background:#000;padding-block:3.4%;box-shadow:0 40px 80px -40px #000}
+.cinema img{width:100%;height:auto;aspect-ratio:1280/660;object-fit:cover;object-position:50% 18%}
+.cinema span{position:absolute;right:18px;bottom:calc(3.4% + 16px);z-index:2;background:var(--accent);color:#140a06;padding:9px 14px;transition:background .4s}
+
+/* 02 open magazine: the welcome spread with its video playing, the cover laid over one corner */
+.magstage{position:relative;max-width:980px;margin:10px auto 0;padding-bottom:9%}
+.mag-spread{display:block;position:relative;aspect-ratio:1013/715;background:#000;box-shadow:0 0 0 1px var(--line),0 0 60px -6px var(--glow),0 40px 60px -30px #000;transition:box-shadow .4s}
+.mag-spread>img{width:100%;height:100%;object-fit:cover}
+.mag-spread video{position:absolute;left:53.08%;top:4.22%;width:43.92%;height:34.97%;object-fit:cover;background:#000}
+.mag-spread::after{content:"";position:absolute;top:0;bottom:0;left:47%;width:6%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);pointer-events:none}
+.mag-open{position:absolute;right:0;top:calc(100% + 14px);background:var(--accent);color:#140a06;padding:9px 14px;transition:background .4s}
+.mag-cover{position:absolute;left:-8%;bottom:0;width:25%;transform:rotate(-7deg);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 50px -14px #000,0 0 40px -8px var(--glow);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:2}
+.mag-cover img{width:100%;height:auto}
+.magstage:hover .mag-cover{transform:rotate(-2deg) translateY(-10px) scale(1.04)}
+@media (max-width:1100px){.mag-cover{left:-2%}}
+@media (max-width:620px){.magstage{padding-bottom:16%}.mag-cover{width:34%;left:-1%}.mag-open{font-size:10.5px;padding:7px 9px}}
+.issues{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap;margin-top:clamp(34px,5vw,60px)}
+.issues p{color:var(--muted);max-width:22ch}
+.issues img{width:100%;height:auto}
+.issues a{display:block;width:clamp(86px,13vw,150px);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.issues a:nth-of-type(1){transform:rotate(-5deg)}.issues a:nth-of-type(2){transform:rotate(2deg) translateY(-8px)}.issues a:nth-of-type(3){transform:rotate(6deg)}
+.issues a:hover{transform:rotate(0) translateY(-10px) scale(1.06);z-index:2}
+.issues a::after{content:"Read \2197";position:absolute;inset:auto 0 0 0;background:var(--accent);color:#140a06;font:500 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:8px;text-align:center;opacity:0;transition:opacity .2s}
+.issues a:hover::after,.issues a:focus-visible::after{opacity:1}
+
+/* 03 prints on the bench */
+.pile{display:flex;justify-content:center;align-items:center;padding:34px 3% 22px}
+.pile figure{flex:0 1 36%;margin:0 -2.6%;position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pile img{border:7px solid var(--paper);box-shadow:0 26px 50px -18px #000;width:100%;height:auto}
+.pile figure:nth-child(1){transform:rotate(-5deg) translateY(12px)}
+.pile figure:nth-child(2){transform:rotate(3deg) translateY(-20px);z-index:2}
+.pile figure:nth-child(3){transform:rotate(-2.5deg) translateY(18px);z-index:1}
+.pile figure:nth-child(4){transform:rotate(6deg) translateY(-8px);z-index:3;flex-basis:23%}
+.pile figure:hover{transform:rotate(0) scale(1.1);z-index:6}
+.pile figure:hover img{box-shadow:0 0 44px -4px var(--glow),0 26px 50px -18px #000}
+@media (max-width:700px){.pile{flex-wrap:wrap;gap:16px 0;padding-inline:0}.pile figure,.pile figure:nth-child(4){flex-basis:47%;margin:0 1.5%}}
+
+/* 04 filmstrip with an LCD bar, like the product */
+.lcd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#050505;border:1px solid var(--line);border-bottom:0;padding:12px 16px;color:var(--accent);text-shadow:0 0 14px var(--glow);transition:color .4s}
+.lcd div{display:flex;gap:8px}
+.lcd button{padding:9px 13px;text-shadow:none}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid var(--line);background:#050505;padding:14px;scrollbar-color:var(--accent) #050505;scrollbar-width:thin}
+.strip figure{flex:0 0 min(80%,760px);min-width:0;scroll-snap-align:center}
+.strip img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+
+/* 05 browser window */
+.browser{display:block;max-width:1000px;margin-inline:auto;border:1px solid #3b4660;border-radius:10px;overflow:hidden;background:#1f2c47;box-shadow:0 50px 90px -40px #000;text-decoration:none;transform:perspective(1400px) rotateX(4deg) rotateY(-5deg)}
+.browser:hover{transform:perspective(1400px) rotateX(0) rotateY(0)}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#141b2d}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#5b6784}
+.browser .bar span{margin-left:12px;background:#1f2c47;border-radius:99px;padding:5px 14px;color:#c9d2e6;text-transform:none;letter-spacing:.02em;font-size:12px}
+.browser img{width:100%;height:auto}
+@media (max-width:620px){.browser{transform:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.94);display:grid;place-items:center;padding:clamp(14px,4vw,48px);cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 0 70px -10px var(--glow)}
+.lb button{position:absolute;top:14px;right:16px;font:500 12.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;background:none;color:var(--paper);border:1px solid var(--paper);padding:10px 13px;cursor:pointer}
+</style>
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h">The work</h2>
+      <p class="mono">A few examples, designed and made by me</p>
+    </div>
+
+    <article class="proj">
+      <header class="p-head">
+        <div class="p-title"><span class="p-num" aria-hidden="true">01</span><div><p class="mono accent">VR game &middot; 2026 to present</p><h3>Sheriff&rsquo;s Justice</h3></div></div>
+        <p>An original Western for Meta Quest, built solo in Unreal Engine: environments, characters, gameplay mechanics, narrative, animation, sound and user interface. Concept to near-release in about two months.</p>
+      </header>
+      <ul class="chips mono">
+        <li><b>Role</b>Solo developer and designer</li><li><b>Platform</b>Meta Quest</li><li><b>Engine</b>Unreal Engine</li><li><b>Also made</b>Branding, website, trailer</li><li><b>Launch</b>Targeted January 2027</li>
+      </ul>
+      <a class="cinema tilt" href="https://www.sheriffsjustice.com">
+        <img src="images/sheriffs-justice.jpg" width="1280" height="770" alt="The Sheriff's Justice website: a sheriff in a long coat on a muddy main street at sunset, with the game's logo and tagline">
+        <span class="mono">Visit sheriffsjustice.com &nearr;</span>
+      </a>
+    </article>
+
+    <article class="proj">
+      <header class="p-head">
+        <div class="p-title"><span class="p-num" aria-hidden="true">02</span><div><p class="mono accent">Editorial &middot; Interactive magazine</p><h3>Extreme PC Magazine</h3></div></div>
+        <p>Designed and produced: editorial layout, typography, graphics, interactive digital publishing and distribution to more than 2,000 subscribers. This is issue 22, open at pages 14 and 15. The video at the top of page 15 plays by itself, just as it did for readers.</p>
+      </header>
+      <ul class="chips mono">
+        <li><b>Role</b>Co-founder, designer and producer</li><li><b>Format</b>Interactive digital magazine</li>
+      </ul>
+      <div class="magstage">
+        <a class="mag-spread" href="https://indd.adobe.com/view/874a3ba2-2660-45df-a973-856d23fbe6b3" aria-label="Open Extreme PC Magazine issue 22, the full interactive edition">
+          <img src="images/mag22-p14.jpg" width="1013" height="715" alt="Pages 14 and 15 of Extreme PC Magazine issue 22: a feature on a green-lit custom PC with photos, interview text, a PC specs panel and an overclock chart, and a video across the top of page 15">
+          <video id="magVid" src="images/mag22-clip.mp4" muted loop autoplay playsinline preload="auto" aria-label="The build video at the top of page 15, playing by itself as it did in the magazine"></video>
+          <span class="mag-open mono">Open the interactive issue &nearr;</span>
+        </a>
+        <a class="mag-cover" href="https://indd.adobe.com/view/874a3ba2-2660-45df-a973-856d23fbe6b3" tabindex="-1" aria-hidden="true"><img src="images/mag22-cover.jpg" width="506" height="716" alt=""></a>
+      </div>
+      <div class="issues">
+        <p class="mono">More interactive issues to read</p>
+        <a href="https://indd.adobe.com/view/13dd43f5-bee5-4b1f-a437-b34243021387" aria-label="Read issue 04, June 2020"><img class="frame" src="images/mag-issue-04.jpg" width="446" height="634" alt="Extreme PC Magazine issue 04 cover: a tall custom PC lit in red"></a>
+        <a href="https://indd.adobe.com/view/b48e1ccf-ad2d-4bb7-a0a4-f186cede4c1c" aria-label="Read issue 09, November 2020"><img class="frame" src="images/mag-issue-09.jpg" width="446" height="634" alt="Extreme PC Magazine issue 09 cover: a scratch-built PC styled as vintage lab equipment"></a>
+        <a href="https://indd.adobe.com/view/cef72447-73fa-44cc-8416-604ddd6242a9" aria-label="Read issue 21, November 2021"><img class="frame" src="images/mag-issue-21.jpg" width="446" height="634" alt="Extreme PC Magazine issue 21 cover: a white PC case with turquoise glass and lighting"></a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <header class="p-head">
+        <div class="p-title"><span class="p-num" aria-hidden="true">03</span><div><p class="mono accent">Hardware &middot; Liquid cooling</p><h3>Custom PC builds</h3></div></div>
+        <p>Bespoke high-performance gaming PCs for ASUS, HP and private customers, combining custom liquid cooling, hardware configuration and visual design. Kryptonite was exhibited on the ASUS Republic of Gamers stand at EGX 2019.</p>
+      </header>
+      <ul class="chips mono">
+        <li><b>Role</b>Designer and builder</li><li><b>Clients</b>ASUS, HP, private customers</li><li><b>Exhibited</b>EGX 2019, ExCeL London</li>
+      </ul>
+      <div class="pile">
+        <figure><img class="zoom" src="images/kryptonite-egx.jpg" width="822" height="970" alt="The Kryptonite PC on the ASUS ROG stand at EGX 2019: bright green hard-tube liquid cooling loops inside a white glass case"></figure>
+        <figure><img class="zoom" src="images/build-hp-omen.jpg" width="1400" height="1328" alt="A cube-shaped HP OMEN case standing on one corner, glowing red, with a liquid cooling loop behind the glass"></figure>
+        <figure><img class="zoom" src="images/build-rog-purple.jpg" width="1400" height="1404" alt="Close-up of a PC interior with purple coolant running through tubing over ASUS ROG components"></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <header class="p-head">
+        <div class="p-title"><span class="p-num" aria-hidden="true">04</span><div><p class="mono accent">Product design &middot; 2024</p><h3>CYBRBRACE</h3></div></div>
+        <p>It started as a cardboard proof of concept and went on to a commissioned metal prototype, with the design worked through directly with manufacturing partners.</p>
+      </header>
+      <ul class="chips mono">
+        <li><b>Role</b>Product designer, plus all brand and marketing</li><li><b>Prototype</b>Cardboard, then metal</li><li><b>Also made</b>Logo, branding, marketing, packaging, 3D renders, promo video</li>
+      </ul>
+      <div class="lcd mono">
+        <span>CYBRBRACE // <span id="cbOut">01 / 08</span></span>
+        <div><button type="button" id="cbPrev" aria-label="Previous CYBRBRACE image">&larr;</button><button type="button" id="cbNext" aria-label="Next CYBRBRACE image">&rarr;</button></div>
+      </div>
+      <div class="strip" id="strip" tabindex="0" role="group" aria-label="CYBRBRACE images. Scroll sideways or use the arrow keys.">
+        <figure><img class="zoom" src="images/cybrbrace-render-pair.jpg" width="680" height="382" alt="Two CYBRBRACE units, one black showing system temperatures and one white showing a retro sunset graphic on its display"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-installed-red.jpg" width="680" height="382" alt="CYBRBRACE fitted beneath a graphics card, its display showing CPU and GPU temperatures in red"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-installed-green.jpg" width="680" height="510" alt="CYBRBRACE inside a green-lit PC, its display showing a CPU overclocking readout"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-brace-plate.jpg" width="680" height="382" alt="The black CYBRBRACE unit on a glass surface beside its separate front plate"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-faceplates.jpg" width="700" height="394" alt="The brace with red and green front plates laid out in front of it"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-prototype-white.jpg" width="680" height="382" alt="A white metal CYBRBRACE unit photographed on a glass table"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-packaging.jpg" width="700" height="394" alt="The CYBRBRACE box open, with the brace, cables and screws each in a labelled foam compartment"></figure>
+        <figure><img class="zoom" src="images/cybrbrace-packaging-render.jpg" width="700" height="394" alt="A dark render of the CYBRBRACE box interior with green line graphics"></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <header class="p-head">
+        <div class="p-title"><span class="p-num" aria-hidden="true">05</span><div><p class="mono accent">Brand and web &middot; 2026</p><h3>Canter &amp; Carriage</h3></div></div>
+        <p>Visual identity, logo, website and digital graphics for a premium horsebox hire business in Surrey, adapting the design for a very different market.</p>
+      </header>
+      <ul class="chips mono">
+        <li><b>Role</b>Brand and web designer</li><li><b>Sector</b>Premium horsebox hire</li><li><b>Delivered</b>Identity, logo, website, digital graphics</li>
+      </ul>
+      <a class="browser tilt" href="https://canterandcarriage.co.uk">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">canterandcarriage.co.uk</span></div>
+        <img src="images/canter-and-carriage.jpg" width="1262" height="782" alt="The Canter &amp; Carriage homepage: an ornate C&amp;C monogram in white on navy beside a photo of a grey horsebox carrying the same monogram">
+      </a>
+    </article>
+  </div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose">Close</button><img id="lbImg" alt=""></div>
+
+<!-- ============ MORE WORK ============ -->
+<style>
+.more{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,7fr);gap:clamp(14px,3vw,40px);padding-block:26px;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.015em}
+.row .mono{color:var(--muted)}
+.row p{color:var(--soft);max-width:62ch}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="wrap" aria-labelledby="more-h">
+  <div class="sec-head" style="padding-top:clamp(40px,6vw,72px)">
+    <h2 id="more-h" style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Also</h2>
+  </div>
+  <div class="more">
+    <div class="row">
+      <h3>Extreme Gaming Podcast</h3>
+      <p class="mono">Co-founder, host</p>
+      <p>Recording, audio editing, branding, promotional graphics, social media and publishing, all handled in-house. The show reached No. 1 in its genre and continues today under new hosts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{margin-top:clamp(64px,9vw,120px);padding-block:clamp(48px,7vw,96px)}
+.contact h2{font-size:clamp(2.4rem,7vw,5.6rem);line-height:.95;letter-spacing:-.035em;max-width:14ch}
+.contact .grid{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.contact .spec{min-width:min(100%,360px)}
+.todo{border:1px dashed var(--accent);color:var(--accent);padding:1px 7px}
+footer{border-top:1px solid var(--line);padding-block:22px 34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted)}
+</style>
+<section id="contact" class="wrap" aria-labelledby="contact-h">
+  <div class="tube" aria-hidden="true" style="margin-top:clamp(64px,9vw,120px)"></div>
+  <div class="contact" style="margin-top:0">
+    <div class="grid">
+      <h2 id="contact-h">Have a brief in mind<span class="accent">?</span></h2>
+      <dl class="spec mono">
+        <div><dt>Email</dt><dd><a href="mailto:jb@jansenbenoit.com">jb@jansenbenoit.com</a></dd></div>
+        <div><dt>Based</dt><dd>Chertsey, Surrey</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap mono">
+  <span>&copy; 2026 Jansen Benoit</span>
+  <a href="#top" style="text-decoration:none">Back to top &uarr;</a>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Coolant colour: recolours every accent on the page, like changing the loop in a build.
+  var buttons=[].slice.call(document.querySelectorAll('.coolant button'));
+  function setCoolant(c,save){
+    root.style.setProperty('--accent',c);
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.c===c));});
+    if(save){try{localStorage.setItem('jb-coolant',c);}catch(e){}}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setCoolant(b.dataset.c,true);});});
+  try{var saved=localStorage.getItem('jb-coolant');if(saved&&buttons.some(function(b){return b.dataset.c===saved;}))setCoolant(saved,false);}catch(e){}
+
+  // Rotating word in the hero line.
+  var rotor=document.getElementById('rotor'), words=['magazines','brands','campaigns','websites','products','custom PCs','VR games'], i=0;
+  if(rotor&&!calm){setInterval(function(){
+    rotor.classList.add('out');
+    setTimeout(function(){i=(i+1)%words.length;rotor.textContent=words[i];rotor.classList.remove('out');},360);
+  },2200);}
+
+  // Magazine video: plays by itself, muted and looping, unless the viewer prefers reduced motion.
+  (function(){var v=document.getElementById('magVid');if(!v)return;
+    if(calm){v.removeAttribute('autoplay');v.pause();v.controls=true;return;}
+    var go=function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});};
+    go();window.addEventListener('load',go);
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)go();else v.pause();},{threshold:.2}).observe(v);}
+  })();
+
+  // CYBRBRACE filmstrip: a native sideways scroller with buttons, arrow keys and a counter.
+  (function(){
+    var strip=document.getElementById('strip'), outEl=document.getElementById('cbOut');if(!strip)return;
+    var figs=[].slice.call(strip.querySelectorAll('figure'));
+    function current(){var c=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;figs.forEach(function(f,i){var d=Math.abs(f.offsetLeft+f.offsetWidth/2-strip.offsetLeft-c);if(d<bd){bd=d;best=i;}});return best;}
+    function pad(n){return (n<10?'0':'')+n;}
+    function show(){outEl.textContent=pad(current()+1)+' / '+pad(figs.length);}
+    function move(d){var i=Math.max(0,Math.min(figs.length-1,current()+d)),f=figs[i];strip.scrollTo({left:f.offsetLeft-strip.offsetLeft-(strip.clientWidth-f.offsetWidth)/2,behavior:calm?'auto':'smooth'});}
+    document.getElementById('cbPrev').addEventListener('click',function(){move(-1);});
+    document.getElementById('cbNext').addEventListener('click',function(){move(1);});
+    strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}});
+    var t=false;strip.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){show();t=false;});}},{passive:true});
+    show();
+  })();
+
+  // Lightbox for photos.
+  (function(){
+    var lb=document.getElementById('lb'), im=document.getElementById('lbImg'), last=null;
+    function close(){lb.hidden=true;im.removeAttribute('src');if(last)last.focus();}
+    [].slice.call(document.querySelectorAll('img.zoom')).forEach(function(z){z.tabIndex=0;
+      function open(){last=z;im.src=z.currentSrc||z.src;im.alt=z.alt;lb.hidden=false;document.getElementById('lbClose').focus();}
+      z.addEventListener('click',open);z.addEventListener('keydown',function(e){if(e.key==='Enter'){open();}});});
+    lb.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+  })();
+
+  // Tilt: big frames lean towards the pointer.
+  if(!calm&&window.matchMedia('(hover:hover)').matches){[].slice.call(document.querySelectorAll('.tilt')).forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transition='transform .08s linear';el.style.transform='perspective(1400px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*7).toFixed(2)+'deg)';});
+    el.addEventListener('pointerleave',function(){el.style.transition='';el.style.transform='';});});}
+
+  // Scroll progress: the tube at the top fills as you read.
+  var bar=document.getElementById('progress'), ticking=false;
+  function fill(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(fill);}},{passive:true});
+  fill();
+})();
+</script>
+</body>
+</html>
