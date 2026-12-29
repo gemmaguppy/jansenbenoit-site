@@ -349,6 +349,13 @@ figcaption{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.45}
 .cinema{display:block;position:relative;overflow:hidden;border:1px solid var(--line);background:#000;padding-block:3.4%;box-shadow:0 40px 80px -40px #000}
 .cinema img{width:100%;height:auto;aspect-ratio:1258/693;object-fit:cover}
 .cinema span{position:absolute;right:18px;bottom:calc(3.4% + 16px);z-index:2;background:var(--accent);color:#140a06;padding:9px 14px;transition:background .4s}
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);margin-top:clamp(20px,2.6vw,32px);padding-inline:clamp(0px,2vw,26px)}
+.pages figure{overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 24px 40px -22px #000;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.pages figure:nth-child(odd){transform:rotate(-1.6deg)}
+.pages figure:nth-child(even){transform:rotate(1.4deg) translateY(10px)}
+.pages figure:hover{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 0 0 1px var(--accent),0 0 36px -6px var(--glow),0 24px 40px -22px #000;z-index:2}
+.pages img{width:100%;height:auto}
+@media (max-width:700px){.pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-inline:4px}}
 
 /* 02 open magazine: the welcome spread with its video playing, the cover laid over one corner */
 .magstage{position:relative;max-width:980px;margin:10px auto 0;padding-bottom:9%}
@@ -425,6 +432,12 @@ figcaption{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.45}
         <img src="images/sheriffs-justice.jpg" width="1258" height="693" alt="The Sheriff's Justice website: a painted Western poster of a sheriff with a star badge, a woman and an outlaw in front of a red sun, above a frontier town with three riders, with the game's logo and the words Coming soon">
         <span class="mono">Visit sheriffsjustice.com &nearr;</span>
       </a>
+      <div class="pages" role="group" aria-label="More pages from the Sheriff's Justice website">
+        <figure><img class="zoom" src="images/sj-gameplay.jpg" width="488" height="693" loading="lazy" alt="The Gameplay page of the Sheriff's Justice website: the game's story and how it plays, set over the poster artwork"></figure>
+        <figure><img class="zoom" src="images/sj-residents.jpg" width="488" height="693" loading="lazy" alt="The Residents page: eight sepia portrait cards of the townsfolk of Silver Ridge"></figure>
+        <figure><img class="zoom" src="images/sj-outlaws.jpg" width="488" height="693" loading="lazy" alt="The Outlaws page: a spread of Wanted posters for the game's outlaw gang"></figure>
+        <figure><img class="zoom" src="images/sj-music.jpg" width="488" height="693" loading="lazy" alt="The Soundtrack page: an album cover with a vinyl record, three track titles and a hand-drawn audio player"></figure>
+      </div>
     </article>
 
     <article class="proj">
